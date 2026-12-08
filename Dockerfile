@@ -13,7 +13,7 @@ ENV TIMEOUT_QUEUE=1m
 ENV MAXCONN=2000
 
 USER root
-RUN RUN apt update && apt install -y gettext-base
+RUN apt update && apt install -y gettext-base
 
 COPY haproxy.cfg.template /var/lib/haproxy
 
