@@ -1,4 +1,4 @@
-FROM haproxy:2.9.1-alpine
+FROM haproxy:3.5.0
 
 ENV LISTEN_PORT=80
 ENV FORWARD_ADDRESS=localhost:80
@@ -13,7 +13,7 @@ ENV TIMEOUT_QUEUE=1m
 ENV MAXCONN=2000
 
 USER root
-RUN apk add gettext
+RUN RUN apt update && apt install -y gettext-base
 
 COPY haproxy.cfg.template /var/lib/haproxy
 
